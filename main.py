@@ -4,7 +4,9 @@ from agents import Agent, RunConfig, AsyncOpenAI, Runner, OpenAIChatCompletionsM
 from dotenv import load_dotenv, find_dotenv
 load_dotenv(find_dotenv())
 from openai.types.responses import ResponseTextDeltaEvent
-gemini_api_key = "AIzaSyCSdmdMxXLXunUb6dVNV2uZVuRoRduud10"
+gemini_api_key = os.getenv("GEMINI_API_KEY")
+if not gemini_api_key:
+    raise ValueError("Set GEMINI_API_KEY in your .env file.")
 #step 1: Provider
 provider = AsyncOpenAI(
     api_key=gemini_api_key,
